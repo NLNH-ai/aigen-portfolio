@@ -4,7 +4,7 @@
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#eef0e8" />
-    <meta name="description" content="DEWLINE: a 15-second personal concept film for a fictional shampoo brand, created with GPT imagery, Kling video, ElevenLabs narration and Codex-assisted editing." />
+    <meta name="description" content="DEWLINE: a 15-second personal concept film for a fictional shampoo brand. English and Korean versions, created with GPT imagery, Kling video, ElevenLabs narration and Codex-assisted editing." />
     <title>DEWLINE — Personal concept film</title>
     <style>
       :root {
@@ -44,7 +44,7 @@
       .lead-en { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
       figure { margin: 0; }
       video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #141d17; border-radius: 3px; }
-      figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-top: 13px; color: var(--muted); font-size: 12px; }
+      figcaption { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: 8px 20px; padding-top: 13px; color: var(--muted); font-size: 12px; }
       figcaption a { white-space: nowrap; }
       .process { display: grid; grid-template-columns: 1fr 2fr; gap: 45px; margin-top: 40px; padding-block: 28px; border-top: 1px solid var(--line); }
       h2 { margin: 0; font-size: 16px; font-weight: 600; }
@@ -86,17 +86,17 @@
           </div>
         </section>
         <figure>
-          <video id="film" controls playsinline preload="metadata" poster="poster.jpg" width="1920" height="1080" aria-label="DEWLINE, 15초 개인 콘셉트 필름" aria-describedby="production">
-            <source src="DEWLINE_15s_16x9_elevenlabs_v05.mp4" type="video/mp4" />
-            <p>브라우저에서 재생할 수 없습니다. <a href="DEWLINE_15s_16x9_elevenlabs_v05.mp4">MP4 영상 열기</a></p>
+          <video id="film" controls playsinline preload="metadata" poster="poster.jpg" width="1920" height="1080" aria-label="DEWLINE, 15초 개인 콘셉트 필름 영어판" aria-describedby="production">
+            <source src="DEWLINE_15s_16x9_english_v01.mp4" type="video/mp4" />
+            <p>브라우저에서 재생할 수 없습니다. <a href="DEWLINE_15s_16x9_english_v01.mp4">English MP4</a></p>
           </video>
-          <figcaption><span>15 seconds / 1920 × 1080 / Korean narration</span><a href="DEWLINE_15s_16x9_elevenlabs_v05.mp4">MP4 열기</a></figcaption>
+          <figcaption><span lang="en">15 seconds / 1920 × 1080 / English narration</span><a href="DEWLINE_15s_16x9_english_v01.mp4" lang="en">English MP4</a><a href="DEWLINE_15s_16x9_elevenlabs_v05.mp4">한국어 원본 / Korean original</a></figcaption>
         </figure>
         <section class="process" aria-labelledby="process-title">
           <h2 id="process-title">제작 과정<br /><span lang="en">Production notes</span></h2>
           <div id="production">
-            <p><strong>GPT 이미지, Kling 이미지→영상, ElevenLabs 내레이션.</strong> Codex의 도움으로 Python과 FFmpeg를 사용해 편집·합성하고, 음악과 효과음은 직접 합성했습니다. 기존 광고의 이야기 구조를 참고해 재구성한 개인 포트폴리오 작업입니다.</p>
-            <p lang="en">GPT-generated stills were animated with Kling image-to-video, then assembled through Codex-assisted Python/FFmpeg editing and compositing. ElevenLabs Korean narration accompanies original synthesized music and effects. The storytelling structure is a personal reinterpretation of an existing commercial; DEWLINE is a fictional brand.</p>
+            <p><strong>GPT 이미지, Kling 이미지→영상, ElevenLabs 내레이션.</strong> Codex의 도움으로 Python과 FFmpeg를 사용해 편집·합성하고, 음악과 효과음은 직접 합성했습니다. 영어판은 내레이션과 화면 문구를 현지화했으며, 한국어 원본도 함께 공개합니다. 기존 광고의 이야기 구조를 참고해 재구성한 개인 포트폴리오 작업입니다.</p>
+            <p lang="en">GPT-generated stills were animated with Kling image-to-video, then assembled through Codex-assisted Python/FFmpeg editing and compositing. The English version localizes the narration and on-screen copy, with ElevenLabs narration over original synthesized music and effects. The Korean original is also available above. The storytelling structure is a personal reinterpretation of an existing commercial; DEWLINE is a fictional brand.</p>
             <p class="credit" lang="en">AI narration generated with ElevenLabs — <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer">elevenlabs.io</a>. Personal portfolio concept, not commissioned client work.</p>
           </div>
         </section>
