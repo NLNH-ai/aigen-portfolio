@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#eef0e8" />
+    <meta name="description" content="DEWLINE: a 15-second personal concept film for a fictional shampoo brand, created with GPT imagery, Kling video, ElevenLabs narration and Codex-assisted editing." />
+    <title>DEWLINE — Personal concept film</title>
+    <style>
+      :root {
+        color-scheme: light;
+        --paper: #eef0e8;
+        --ink: #263c32;
+        --muted: #5d6e62;
+        --line: #c6cec0;
+        --green: #345d45;
+      }
+      * { box-sizing: border-box; }
+      html { background: var(--paper); }
+      body {
+        margin: 0;
+        color: var(--ink);
+        font-family: -apple-system, BlinkMacSystemFont, "Apple SD Gothic Neo", "Noto Sans KR", "Segoe UI", sans-serif;
+        font-size: 16px;
+        line-height: 1.75;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--green); text-underline-offset: 4px; }
+      a:hover { color: #183e26; }
+      a:focus-visible, video:focus-visible {
+        outline: 3px solid var(--green);
+        outline-offset: 6px;
+      }
+      .skip-link { position: absolute; top: -80px; left: 16px; padding: 8px 15px; background: white; z-index: 2; }
+      .skip-link:focus { top: 16px; }
+      .shell { width: min(1080px, calc(100% - 64px)); margin-inline: auto; }
+      .masthead { display: flex; align-items: center; justify-content: space-between; gap: 20px; padding-block: 27px; }
+      .signature { text-decoration: none; font-size: 15px; font-weight: 600; }
+      .masthead p { margin: 0; color: var(--muted); font-size: 13px; }
+      .intro { display: grid; grid-template-columns: 1fr 1fr; gap: 45px; align-items: end; padding-block: 30px 33px; }
+      h1 { margin: 0; font-family: Georgia, "Times New Roman", serif; font-size: clamp(54px, 7.5vw, 96px); font-weight: 400; letter-spacing: -0.045em; line-height: 1.05; }
+      .subtitle { margin: 16px 0 0; color: var(--muted); font-size: 14px; }
+      .lead { margin: 0 0 10px; max-width: 34em; font-size: 17px; word-break: keep-all; }
+      .lead-en { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.8; }
+      figure { margin: 0; }
+      video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; object-fit: contain; background: #141d17; border-radius: 3px; }
+      figcaption { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; padding-top: 13px; color: var(--muted); font-size: 12px; }
+      figcaption a { white-space: nowrap; }
+      .process { display: grid; grid-template-columns: 1fr 2fr; gap: 45px; margin-top: 40px; padding-block: 28px; border-top: 1px solid var(--line); }
+      h2 { margin: 0; font-size: 16px; font-weight: 600; }
+      .process p { margin: 0 0 12px; max-width: 72ch; color: var(--muted); font-size: 14px; }
+      .process strong { color: var(--ink); font-weight: 600; }
+      .process p:last-child { margin-bottom: 0; }
+      .credit { font-size: 12px !important; }
+      footer { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 10px 24px; padding-block: 10px 32px; color: var(--muted); font-size: 12px; }
+      footer p { margin: 0; }
+      footer nav { display: flex; gap: 20px; }
+      @media (max-width: 720px) {
+        .shell { width: calc(100% - 36px); }
+        .masthead { padding-block: 20px; }
+        .intro { grid-template-columns: 1fr; gap: 22px; padding-block: 20px 26px; }
+        h1 { font-size: clamp(55px, 13vw, 82px); }
+        .subtitle { margin-top: 12px; }
+        .lead { font-size: 16px; }
+        .process { grid-template-columns: 1fr; gap: 17px; margin-top: 28px; padding-block: 23px; }
+        figcaption { font-size: 11px; gap: 12px; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#film">영상으로 이동</a>
+    <div class="shell">
+      <header class="masthead">
+        <a class="signature" href="https://www.instagram.com/thorfinnai/" target="_blank" rel="noopener noreferrer">thorfinnai</a>
+        <p lang="en">Personal concept film / 2026</p>
+      </header>
+      <main>
+        <section class="intro" aria-labelledby="title">
+          <div>
+            <h1 id="title" lang="en">DEWLINE</h1>
+            <p class="subtitle">가상의 샴푸 브랜드를 위한 15초 개인 콘셉트 필름</p>
+          </div>
+          <div>
+            <p class="lead">장난스러운 포토부스에서 작은 두피 캐릭터, 제품의 물보라로 이어지는 이야기. 인물과 제품을 하나의 차분한 초록빛으로 연결했습니다.</p>
+            <p class="lead-en" lang="en">A playful photo-booth moment unfolds into stylized scalp characters and a product splash. This personal concept film imagines a fictional shampoo brand through an AI-assisted production workflow.</p>
+          </div>
+        </section>
+        <figure>
+          <video id="film" controls playsinline preload="metadata" poster="poster.jpg" width="1920" height="1080" aria-label="DEWLINE, 15초 개인 콘셉트 필름" aria-describedby="production">
+            <source src="DEWLINE_15s_16x9_elevenlabs_v05.mp4" type="video/mp4" />
+            <p>브라우저에서 재생할 수 없습니다. <a href="DEWLINE_15s_16x9_elevenlabs_v05.mp4">MP4 영상 열기</a></p>
+          </video>
+          <figcaption><span>15 seconds / 1920 × 1080 / Korean narration</span><a href="DEWLINE_15s_16x9_elevenlabs_v05.mp4">MP4 열기</a></figcaption>
+        </figure>
+        <section class="process" aria-labelledby="process-title">
+          <h2 id="process-title">제작 과정<br /><span lang="en">Production notes</span></h2>
+          <div id="production">
+            <p><strong>GPT 이미지, Kling 이미지→영상, ElevenLabs 내레이션.</strong> Codex의 도움으로 Python과 FFmpeg를 사용해 편집·합성하고, 음악과 효과음은 직접 합성했습니다. 기존 광고의 이야기 구조를 참고해 재구성한 개인 포트폴리오 작업입니다.</p>
+            <p lang="en">GPT-generated stills were animated with Kling image-to-video, then assembled through Codex-assisted Python/FFmpeg editing and compositing. ElevenLabs Korean narration accompanies original synthesized music and effects. The storytelling structure is a personal reinterpretation of an existing commercial; DEWLINE is a fictional brand.</p>
+            <p class="credit" lang="en">AI narration generated with ElevenLabs — <a href="https://elevenlabs.io" target="_blank" rel="noopener noreferrer">elevenlabs.io</a>. Personal portfolio concept, not commissioned client work.</p>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <p lang="en">DEWLINE, December 2026. Created with AI assistance.</p>
+        <nav aria-label="제작자 링크"><a href="https://www.instagram.com/thorfinnai/" target="_blank" rel="noopener noreferrer">Instagram</a><a href="https://github.com/NLNH-ai" target="_blank" rel="noopener noreferrer">GitHub</a></nav>
+      </footer>
+    </div>
+  </body>
+</html>
