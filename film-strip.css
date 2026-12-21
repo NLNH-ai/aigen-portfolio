@@ -2,7 +2,7 @@
 #films h2 { font-size: clamp(32px, 4vw, 52px); margin-bottom: .8em; }
 .film-strip {
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: clamp(16px, 2vw, 30px);
 }
 .film-strip img {
@@ -12,14 +12,16 @@
   background: #121d2a;
   border-radius: 8px;
 }
-.film-strip a:nth-child(2) img { object-position: center 14%; }
+.film-strip [href="jelly-film/"] img { object-position: center 14%; }
 .film-strip h3 { margin-top: 16px; font-size: clamp(17px, 1.65vw, 24px); letter-spacing: -.03em; }
 .film-strip p { margin-top: 3px; font-size: 13px; color: #b6bdc9; }
 .film-strip a:is(:hover, :focus-visible) h3 { color: #f49658; }
-@media (max-width: 860px) {
+@media (min-width: 360px) and (max-width: 960px) {
   .film-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); row-gap: 28px; }
+  .film-strip a:first-child { grid-column: 1 / -1; }
+  .film-strip a:first-child img { aspect-ratio: 1.8; object-position: center 30%; }
   .film-strip h3 { margin-top: 10px; }
-  .film-strip p { font-size: 12px; }
+  .film-strip p { font-size: 12px; text-wrap: balance; }
 }
 @media (max-width: 359px) {
   .film-strip { grid-template-columns: 1fr; }

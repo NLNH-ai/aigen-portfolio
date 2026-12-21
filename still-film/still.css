@@ -1,0 +1,32 @@
+body.still {
+  color-scheme: dark;
+  --ink: #f5f5f2;
+  --muted: #b3c4ce;
+  --paper: #08141c;
+  --accent: #e4ba93;
+}
+.still .skip, .still .versions { background: #1c2d38; }
+.still .versions button[aria-pressed="true"] { color: var(--paper); }
+.still .stage { grid-template-columns: minmax(0, 1.14fr) minmax(0, 1fr); }
+.still h1 { margin: 0; }
+.still h1 img { display: block; width: 94%; max-width: 432px; height: auto; }
+.still .format { color: var(--muted); }
+.still .story h2 { font-size: clamp(24px, 2.9vw, 36px); text-wrap: balance; }
+.still .slogan { color: var(--accent); }
+.still video { box-shadow: 0 16px 54px -14px #020609bf; }
+.still figcaption { gap: 4px; padding-top: 4px; }
+.still figcaption button {
+  padding: 10px 0;
+  font: inherit;
+  font-weight: 600;
+  color: var(--accent);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.still figcaption button:hover { text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 720px) {
+  .still .stage { grid-template-columns: 100%; }
+  .still h1 img { width: 68%; }
+  .still .story h2 { font-size: clamp(22px, 6.6vw, 28px); }
+}
