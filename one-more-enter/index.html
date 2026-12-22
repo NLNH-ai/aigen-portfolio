@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>한 번 더, 엔터 | One More Enter · 이경준</title>
+    <meta name="description" content="코드를 짜던 수달이 첫 영화를 상영하는 밤. 이경준의 20초 영화 일기, 한국어판과 영어판.">
+    <meta property="og:title" content="한 번 더, 엔터 · One More Enter">
+    <meta property="og:image" content="https://nlnh-ai.github.io/aigen-portfolio/one-more-enter/poster.jpg">
+    <link rel="stylesheet" href="../film.css">
+    <script defer src="../film-language.js"></script>
+    <style>
+      body { --paper: #fff3df; --ink: #411e1b; --muted: #755644; }
+      h1 { font: bold clamp(36px, 4.3vw, 56px)/1.3 "Malgun Gothic", sans-serif; letter-spacing: -.07em; }
+      .slogan { font: italic 28px Georgia, serif; color: #913f25; }
+      figure { width: 100%; min-width: 0; }
+      video { aspect-ratio: 4/3; background: #100f12; }
+      @media (min-width: 721px) {
+        .stage { grid-template-columns: 2fr 3fr; column-gap: 4vw; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#player">영상으로 이동</a>
+    <header class="mast">
+      <a href="../#films">← 영상 작업 / Films</a>
+      <a href="https://x.com/igyeongjun82606/status/2135300589181677666">X에서 보기 ↗</a>
+    </header>
+    <main>
+      <section class="stage" aria-labelledby="title">
+        <div class="identity">
+          <h1 id="title">한 번 더, 엔터</h1>
+          <p class="slogan" lang="en">One More Enter</p>
+          <p class="format">2026 영화 일기 <span>20초</span> <span>4:3</span></p>
+        </div>
+        <div class="story">
+          <p>밤마다 코드를 짜던 수달이 첫 영화를 상영한다. 불이 꺼지고 수달은 객석을 둘러본다. 누가 보러 왔을까?</p>
+          <p lang="en">After nights of writing code, an otter premieres his first film. The lights dim. Who came to see it?</p>
+        </div>
+        <div class="versions" role="group" aria-label="영상 언어 / Language" hidden>
+          <button type="button" data-lang="ko" aria-pressed="true">한국어</button>
+          <button type="button" data-lang="en" aria-pressed="false" lang="en">English</button>
+        </div>
+        <figure>
+          <video id="player" lang="ko" src="ko.mp4" poster="poster.jpg" controls playsinline preload="metadata" width="1280" height="960" aria-label="One More Enter, 한국어"></video>
+          <figcaption>
+            <a href="ko.mp4" hreflang="ko">한국어 MP4</a>
+            <a href="en.mp4" hreflang="en" lang="en">English MP4</a>
+          </figcaption>
+        </figure>
+      </section>
+      <section class="notes" aria-labelledby="sound">
+        <h2 id="sound">키보드에서 영사기로</h2>
+        <div>
+          <p>엔터 키를 누르는 순간부터 타건 간격을 점점 좁혀 영사기가 필름을 감는 소리로 이어지게 했습니다. 마지막 박수는 수달의 두 앞발이 만나는 순간에 맞췄습니다.</p>
+          <p lang="en">Listen for the keystrokes speeding up until they become the rattle of a film projector.</p>
+          <p class="credit">이경준 · AKOOL Holiday Challenge 2026 출품작 · AKOOL PixVerse V5.6</p>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
