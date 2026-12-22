@@ -26,7 +26,8 @@ function selectLanguage(lang) {
 }
 
 const url = new URL(location.href);
-if (url.searchParams.get('lang') === 'ko') selectLanguage('ko');
+const requested = url.searchParams.get('lang');
+if (requested === 'ko' || requested === 'en') selectLanguage(requested);
 player.preload = 'metadata';
 buttons.forEach(button => button.addEventListener('click', () => {
   const lang = button.dataset.lang;

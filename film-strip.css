@@ -1,18 +1,47 @@
 #films { padding-top: 0; }
-#films h2 { font-size: clamp(32px, 4vw, 52px); margin-bottom: .8em; }
+#films h2 { font-size: clamp(32px, 4vw, 52px); margin: 0; }
+.film-header, .film-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+}
+.film-header { justify-content: space-between; margin-bottom: clamp(24px, 3vw, 42px); }
+.film-header a {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 16px;
+  font-size: 14px;
+  font-weight: 600;
+  color: #f2f0e9;
+  border: 1px solid #475160;
+  border-radius: 6px;
+}
+.film-header a::before {
+  content: "";
+  border-block: 5px solid transparent;
+  border-left: 8px solid #f49658;
+}
+.film-header a:is(:hover, :focus-visible) { border-color: #f49658; }
+.film-header span { color: #b6bdc9; font-size: 12px; font-variant-numeric: tabular-nums; }
 .film-strip {
   display: grid;
   grid-template-columns: repeat(5, minmax(0, 1fr));
-  gap: clamp(16px, 2vw, 30px);
+  gap: clamp(32px, 3.3vw, 48px) clamp(16px, 2vw, 30px);
 }
 .film-strip img {
   width: 100%;
+  height: auto;
+  display: block;
   aspect-ratio: 4 / 5;
   object-fit: cover;
   background: #121d2a;
   border-radius: 8px;
 }
 .film-strip [href="jelly-film/"] img { object-position: center 14%; }
+.film-strip [href="reels/bed-commute/"] img { object-position: center 66%; }
+.film-strip [href="reels/bug-village/"] img { object-position: center 22%; }
 .film-strip h3 { margin-top: 16px; font-size: clamp(17px, 1.65vw, 24px); letter-spacing: -.03em; }
 .film-strip p { margin-top: 3px; font-size: 13px; color: #b6bdc9; }
 .film-strip a:is(:hover, :focus-visible) h3 { color: #f49658; }
@@ -25,6 +54,14 @@
 }
 @media (max-width: 359px) {
   .film-strip { grid-template-columns: 1fr; }
+}
+@media (max-width: 640px) {
+  .film-header { flex-direction: column; align-items: flex-start; gap: 16px; }
+  .film-header nav { gap: 8px; }
+  .film-header a { font-size: 13px; padding: 11px 10px; gap: 7px; }
+}
+@media (max-width: 390px) {
+  .film-header span { display: none; }
 }
 @media print {
   #films { display: none; }
