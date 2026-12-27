@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#070b16" />
+    <meta
+      name="description"
+      content="오늘달의 달 위상, 월간 달력, 맞춤 알림 기능을 직접 체험하는 웹 프로토타입"
+    />
+    <title>오늘달 | 동작 프로토타입</title>
+    <link rel="icon" href="assets/app-icon.png" />
+    <link rel="stylesheet" href="styles.css" />
+    <script defer src="app.js"></script>
+  </head>
+  <body>
+    <div class="ambient-stars" aria-hidden="true"></div>
+
+    <main class="prototype-shell">
+      <section class="intro-panel" aria-labelledby="prototype-title">
+        <div>
+          <p class="eyebrow">INTERACTIVE PROTOTYPE</p>
+          <h1 id="prototype-title">오늘달</h1>
+          <p class="intro-copy">
+            검색하기 전에, 오늘의 달을 먼저 만납니다.<br />
+            아래 iPhone 화면에서 세 가지 탭을 직접 눌러보세요.
+          </p>
+        </div>
+
+        <ol class="demo-steps" aria-label="체험 순서">
+          <li><span>1</span><strong>오늘달</strong><small>지금 뜨는지 확인</small></li>
+          <li><span>2</span><strong>달력</strong><small>날짜별 달 선택</small></li>
+          <li><span>3</span><strong>알림</strong><small>원하는 알림 켜기</small></li>
+        </ol>
+
+        <a
+          class="store-link"
+          href="https://apps.apple.com/kr/app/%EC%98%A4%EB%8A%98%EB%8B%AC/id6786984571"
+          target="_blank"
+          rel="noreferrer"
+        >
+          <span aria-hidden="true">●</span>
+          App Store에서 실제 앱 보기
+        </a>
+      </section>
+
+      <section class="device-stage" aria-label="오늘달 앱 체험 화면">
+        <div class="phone">
+          <div class="phone-sensor" aria-hidden="true"></div>
+          <div class="phone-screen">
+            <header class="status-bar" aria-hidden="true">
+              <span>10:10</span>
+              <span class="status-icons">● ◒ ▰</span>
+            </header>
+
+            <div class="screen-stack">
+              <section class="app-screen is-active" data-screen="today" aria-labelledby="today-heading">
+                <div class="today-header">
+                  <button class="location-chip" type="button" data-action="location">
+                    <span class="location-arrow" aria-hidden="true">◢</span>
+                    <span>현재 위치</span>
+                  </button>
+                  <h2 id="today-heading">오늘달</h2>
+                  <button class="icon-button" type="button" data-action="settings" aria-label="설정 열기">⚙</button>
+                </div>
+
+                <div class="hero-moon" aria-label="밝기 57퍼센트인 차오르는 달">
+                  <img src="assets/moon-surface.png" alt="" />
+                  <span class="hero-shadow" aria-hidden="true"></span>
+                </div>
+
+                <div class="today-summary">
+                  <div class="summary-meta">
+                    <time datetime="2026-08-13">8월 13일 목요일</time>
+                    <span>☀ 밝기 57%</span>
+                  </div>
+                  <p class="status-title">지금 떠 있어요</p>
+                  <p class="event-copy">22:41에 가장 높이 떠요</p>
+                  <p class="phase-copy">보름달로 차오르는 중</p>
+                </div>
+
+                <button class="next-full-moon" type="button" data-tab-target="calendar">
+                  <span>다음 보름달</span>
+                  <strong>8월 18일 · 5일 뒤</strong>
+                  <span aria-hidden="true">›</span>
+                </button>
+
+                <section class="week-preview" aria-labelledby="week-title">
+                  <div class="section-heading">
+                    <h3 id="week-title">이번 달 미리보기</h3>
+                    <button type="button" data-tab-target="calendar">달력 전체 보기</button>
+                  </div>
+                  <div class="preview-row" id="today-preview"></div>
+                </section>
+              </section>
+
+              <section class="app-screen" data-screen="calendar" aria-labelledby="calendar-heading" hidden>
+                <div class="screen-heading">
+                  <div>
+                    <p class="screen-eyebrow">2026년 8월</p>
+                    <h2 id="calendar-heading">달력</h2>
+                    <p>날짜를 눌러 그날의 달을 확인하세요.</p>
+                  </div>
+                  <span class="mini-chip">◢ 서울</span>
+                </div>
+
+                <div class="month-switcher">
+                  <button type="button" aria-label="이전 달">‹</button>
+                  <div><strong>2026년 8월</strong><small>서울 기준</small></div>
+                  <button type="button" aria-label="다음 달">›</button>
+                </div>
+
+                <div class="calendar-panel">
+                  <div class="weekday-row" aria-hidden="true">
+                    <span>월</span><span>화</span><span>수</span><span>목</span><span>금</span><span>토</span><span>일</span>
+                  </div>
+                  <div class="calendar-grid" id="calendar-grid" aria-label="2026년 8월 달력"></div>
+                </div>
+
+                <article class="selected-day-panel" aria-live="polite">
+                  <div class="selected-glyph moon-glyph" id="selected-glyph"></div>
+                  <div>
+                    <time id="selected-date">8월 13일 목요일</time>
+                    <h3 id="selected-phase">상현망간의 달</h3>
+                    <p id="selected-details">밝기 57% · 월출 13:02</p>
+                  </div>
+                  <button type="button" data-action="add-reminder">알림 추가</button>
+                </article>
+              </section>
+
+              <section class="app-screen" data-screen="notifications" aria-labelledby="alerts-heading" hidden>
+                <div class="screen-heading">
+                  <div>
+                    <p class="screen-eyebrow">달 알림</p>
+                    <h2 id="alerts-heading">알림</h2>
+                    <p>보고 싶은 달과 월출만 골라 받습니다.</p>
+                  </div>
+                  <span class="alert-count"><b id="alert-count">0</b>개 켜짐</span>
+                </div>
+
+                <div class="status-strip" aria-label="알림 상태">
+                  <div><small>달 알림</small><strong id="alert-state">꺼짐</strong></div>
+                  <div><small>권한</small><strong>시연 중</strong></div>
+                  <div><small>기준</small><strong>서울</strong></div>
+                </div>
+
+                <section class="notification-panel" aria-labelledby="notification-list-title">
+                  <h3 id="notification-list-title">받을 알림</h3>
+                  <div id="notification-list"></div>
+                </section>
+
+                <article class="permission-note">
+                  <span aria-hidden="true">♢</span>
+                  <div>
+                    <h3>필요한 순간만 알려드려요</h3>
+                    <p>이 웹 시연판에서는 기기 알림을 보내지 않고 선택 상태만 체험합니다.</p>
+                  </div>
+                </article>
+              </section>
+            </div>
+
+            <nav class="tab-bar" aria-label="주요 화면">
+              <button class="tab-button is-selected" type="button" data-tab="today" aria-current="page">
+                <span aria-hidden="true">☾</span><small>오늘달</small>
+              </button>
+              <button class="tab-button" type="button" data-tab="calendar">
+                <span aria-hidden="true">▦</span><small>달력</small>
+              </button>
+              <button class="tab-button" type="button" data-tab="notifications">
+                <span aria-hidden="true">♢</span><small>알림</small>
+              </button>
+            </nav>
+
+            <div class="home-indicator" aria-hidden="true"></div>
+          </div>
+        </div>
+
+        <p class="interaction-hint" id="interaction-hint">오늘달 화면입니다. 아래 달력 탭을 눌러보세요.</p>
+      </section>
+    </main>
+
+    <div class="toast" role="status" aria-live="polite" aria-hidden="true"></div>
+  </body>
+</html>

@@ -1,0 +1,59 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>이경준의 작업실 | 사이드 프로젝트</title>
+<meta name="description" content="이경준의 개인 작업 모음. 가족 영화 투표부터 달을 관찰하는 앱, 수달 단편과 AI 드라마까지 직접 만들고 연출한 프로젝트를 소개합니다.">
+<meta property="og:title" content="이경준의 작업실">
+<meta property="og:description" content="웹과 앱, AI 영상, 그리고 작업을 도와주는 작은 도구들.">
+<meta property="og:image" content="https://nlnh-ai.github.io/aigen-portfolio/studio/assets/studio.webp">
+<meta name="theme-color" content="#ffffff">
+<link rel="icon" href="assets/kj.svg">
+<link rel="stylesheet" href="style.css">
+<script defer src="edition.js"></script>
+<script defer src="projects.js"></script>
+<script defer src="studio.js"></script>
+</head>
+<body id="top">
+<a class="skip" href="#projects">작업 목록으로 이동</a>
+<header><div class="wrap bar">
+<a class="brand" href="#top" aria-label="이경준의 작업실 처음으로"><img src="assets/kj.svg" width="44" height="44" alt="">KJ Studio</a>
+<nav aria-label="주 메뉴"><a href="#projects">프로젝트</a><a href="#journal">작업 노트</a><a href="#about">소개</a></nav>
+<a class="github" href="https://github.com/NLNH-ai" target="_blank" rel="noopener" aria-label="이경준 GitHub 새 창">
+<svg viewBox="0 0 24 24" width="21" height="21" aria-hidden="true" fill="currentColor"><path d="M12 .8a11.5 11.5 0 0 0-3.64 22.4c.57.11.78-.24.78-.55v-2.2c-3.2.7-3.88-1.36-3.88-1.36-.52-1.34-1.28-1.7-1.28-1.7-1.04-.72.08-.71.08-.71 1.16.08 1.77 1.19 1.77 1.19 1.02 1.76 2.69 1.25 3.34.96a2.46 2.46 0 0 1 .73-1.54c-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.08-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.16 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.16-1.18 3.16-1.18.63 1.58.23 2.75.11 3.04a4.4 4.4 0 0 1 1.19 3.08c0 4.42-2.7 5.38-5.26 5.67.42.36.78 1.06.78 2.14v3.23c0 .31.21.66.79.55A11.5 11.5 0 0 0 12 .8"/></svg>
+<span>GitHub</span><i data-i="out"></i></a></div></header>
+<main>
+<section class="hero" aria-labelledby="greeting"><img class="scene" src="assets/studio.webp" fetchpriority="high" width="2172" height="724" alt="">
+<div class="wrap hero-copy">
+<img class="ink" src="assets/ink.svg" alt="Side Projects">
+<h1 id="greeting">이경준의 작업실</h1>
+<p>직접 쓰고 싶은 서비스를 만들고,<br>머릿속 이야기를 AI 영상으로 옮깁니다.</p>
+<button class="show" data-open="show"><i data-i="play"></i>숏폼 10편 이어보기<span>02:07</span></button>
+</div></section>
+<section class="wrap work" id="projects" aria-labelledby="work-heading">
+<div class="toolbar"><h2 id="work-heading">프로젝트<sup id="count"></sup></h2>
+<div id="filters" role="group" aria-label="분야 선택"></div>
+<div class="modes" role="group" aria-label="보기 방식"><button data-mode="grid" aria-pressed="true" aria-label="격자로 보기"><i data-i="grid"></i></button><button data-mode="list" aria-pressed="false" aria-label="목록으로 보기"><i data-i="list"></i></button></div>
+</div><div id="collection" class="grid"></div>
+<noscript>프로젝트와 영상을 보려면 자바스크립트를 켜 주세요.</noscript>
+</section>
+<section class="wrap journal" id="journal"><h2>작업 노트</h2>
+<details open><summary><time>2026.12.28</time>아빠와 아들의 위치를 기억하는 한 프레임<i data-i="plus"></i></summary>
+<div class="note"><p>2화에서 전화기가 누구 손에 있었는지부터 확인했다. 1화 마지막에는 얼굴이 따로 나와서 복도 장면으로 되돌아갔다. 86번 프레임. 두 사람의 손과 휴대폰이 한눈에 보인다. 여기서 시작해 아들이 아빠에게 전화기를 기울이는 10초를 컷 없이 이어 갔다.</p><button data-open="dad">아빠도 신입입니다 <i data-i="right"></i></button></div></details>
+<details><summary><time>2026.12.28</time>퍼즐을 다 푼 사람은 다음 주에도 돌아올까?<i data-i="plus"></i></summary>
+<div class="note"><p>퍼즐 연재를 구상하며 퍼즐 앱 일곱 개의 리뷰를 살폈다. 이야기가 좋다는 말은 다음 주에 다시 온다는 뜻일까? 리뷰만으로는 알 수 없었다. 그래서 겨울 특별편 여섯 문제를 세 개씩 나누고, 두 번째 묶음에서도 첫 칸을 채우는지 확인하는 실험을 설계했다.</p><button data-open="puzzle">오늘의 세 칸 <i data-i="right"></i></button></div></details>
+<details><summary><time>2026.12.28</time>당첨 금액 옆에 걸리는 시간을 놓았다<i data-i="plus"></i></summary>
+<div class="note"><p>참여 조건을 다 읽고 보니 한참 걸리는 이벤트가 있었다. 응모 비서에 시간당 보상 기준을 더하고, 자주 뜨는 주제에 다른 분야가 묻히지 않도록 검색 주제를 번갈아 보여 주게 했다.</p><button data-open="event">응모 비서 <i data-i="right"></i></button></div></details>
+<details><summary><time>2026.12.23</time>좋아하는 영화가 있어도 같이 볼 영화는 없었다<i data-i="plus"></i></summary>
+<div class="note"><p>추천 목록에 내가 고른 영화도 있고 상대가 고른 영화도 있다. 그런데 같은 제목에 표가 두 개 모이지는 않았다. 이 차이를 보여 주고 싶어서 투표를 먼저 받고, 여섯 개 추천 결과를 나중에 펼쳐 보이도록 했다.</p><button data-open="movie">한 편만 같이 <i data-i="right"></i></button></div></details>
+</section>
+<section id="about"><div class="wrap bio">
+<div><h2>이경준 <span>Lee Kyoung Jun</span></h2>
+<p>교육 서비스의 백엔드를 개발합니다. 퇴근 후에는 가족끼리 영화를 고르는 도구를 만들거나, 코드를 짜던 수달이 자기 영화를 상영하는 이야기를 씁니다.</p><p>작업을 하다 보면 두 일이 자주 만납니다. 달의 위치를 계산하는 앱을 만든 뒤에는 그 달을 손바닥 위로 옮기는 장면을 코드로 연출했습니다.</p>
+<div class="links"><a href="https://nlnh-ai.github.io/aigen-portfolio/" target="_blank" rel="noopener">개발 포트폴리오 <i data-i="out"></i></a><a href="https://github.com/NLNH-ai" target="_blank" rel="noopener">GitHub <i data-i="out"></i></a></div>
+</div><img src="assets/kj.svg" alt="" width="148" height="148" loading="lazy"></div></section>
+</main>
+<footer class="wrap"><span>© 2026 이경준</span><a href="#top">맨 위로 <i data-i="up"></i></a></footer>
+<dialog aria-labelledby="piece-title"><div class="dbar"><span id="kind"></span><button id="close" aria-label="닫기"><i data-i="x"></i></button></div><div id="piece"></div></dialog>
+</body></html>
