@@ -25,8 +25,13 @@ q('.share').onclick=async()=>{
   }catch{window.prompt('이 작품의 공개 링크를 복사하세요.',shareURL(id));}
 };
 const available = item => (item.clips || []).filter(([id])=>edition.clips[id]);
-const visible = () => pieces.filter(p=>category==='all'||category===p.cat);
-const photos = { rose:33,still:28,moon:42,teum:30,coffee:34,desk:50,enter:40 };
+const search=q('#search');
+function visible(){
+  const term=search.value.trim().toLowerCase();
+  return pieces.filter(p=>(category==='all'||category===p.cat)&&
+    (!term||[p.title,p.type,p.intro,p.body,...p.tags].join(' ').toLowerCase().includes(term)));
+}
+const photos = { rose:33,still:28,moon:42,teum:30,coffee:34,desk:50,enter:40,jelly:36,tide:43 };
 const picture = (id,alt='') => `<img src="assets/${id}.webp" alt="${alt}" loading="lazy" style="object-position:50% ${photos[id]||50}%">`;
 
 function poster(p,large=false){
@@ -36,6 +41,12 @@ function poster(p,large=false){
   else if(id==='puzzle') art=`<div class="snow"><span>☾</span><b>눈길의 수수께끼</b><em>오늘의 세 칸</em></div>`;
   else if(id==='tracks') art=picture('night')+'<span class="mt">My Tracks</span>';
   else if(id==='event') art='<div class="ticket"><b>응모 비서</b><span>✓</span></div>';
+  else if(id==='zeta') art='<div class="tarot"><b>☼</b><b>☽</b><b>✧</b></div>';
+  else if(id==='proof') art='<div class="proof"><b>제출 대조표</b><i>✓</i><i>✓</i><i>✓</i></div>';
+  else if(id==='pitch') art='<div class="keys"></div><b class="pitch-note">A4　440 Hz</b>';
+  else if(id==='beat') art='<div class="pulse"><b>96</b>BPM</div>';
+  else if(id==='rift') art=picture(id)+'<b class="rift-logo">RIFTSTATS</b>';
+  else if(p.typographic) art=`<div class="typecover palette-${p.typographic}"><b>${p.title}</b><small>${p.type}</small></div>`;
   else if(!edition.local&&id==='dad') art='<div class="ties"><i></i><i></i></div><b class="stamp">아빠도 신입입니다</b>';
   else if(!edition.local&&id==='chat') art='<div class="bubbles"><small>내일 오전 9:01</small><b>메일 보냈어요?</b><b>아직 오늘인데요.</b></div>';
   else art=picture(id);
@@ -49,8 +60,10 @@ function render(){
   document.querySelectorAll('[data-filter]').forEach(el=>el.setAttribute('aria-pressed',el.dataset.filter===category));
   collection.innerHTML=items.map(p=>`<button class="item" data-open="${p.id}">
     ${poster(p)}<span class="caption"><span class="title">${p.title}</span>
-    <span class="meta">${kinds[p.cat]}<i></i>${p.type}</span></span>${icon('out')}</button>`).join('');
+    <span class="meta">${kinds[p.cat]}<i></i>${p.type}</span></span>${icon('out')}</button>`).join('')||
+    '<p class="empty">이 분야에서 일치하는 작품이 없습니다. <button data-clear>전체 보기</button></p>';
 }
+search.addEventListener('input',render);
 q('#filters').innerHTML=Object.entries(kinds).map(([key,title])=>`<button data-filter="${key}">${title}</button>`).join('');
 render();
 
@@ -85,7 +98,8 @@ const clock = time=>[Math.floor(time/60),Math.floor(time%60)].map(n=>String(n).p
 function loadClip(id,autoplay){
   const v=q('#player');
   v.src=edition.clips[id];
-  v.className=['rose','longrose','show','moon','guitar','coffee','still','teum'].includes(id)?'vertical':'';
+  v.className='';
+  v.onloadedmetadata=()=>v.classList.toggle('vertical',v.videoHeight>v.videoWidth);
   v.setAttribute('aria-label',current.title+' '+available(current).find(pair=>pair[0]===id)[1]);
   display.querySelectorAll('[data-clip]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.clip===id));
   v.onerror=()=>{if(v.isConnected&&v.getAttribute('src'))q('#fallback').hidden=false;};
@@ -107,6 +121,7 @@ function show(id,autoplay=true){
   if(!p)return;
   stop();
   current=p;
+  q('.share').hidden=!!p.private;
   q('.share').innerHTML=shareLabel;
   const clips=available(p), isReel=p===reel;
   const options = clips.length>1?`<div class="choices">${clips.map(([key,label])=>`<button data-clip="${key}">${label}</button>`).join('')}</div>`:'';
@@ -115,7 +130,8 @@ function show(id,autoplay=true){
   q('#kind').textContent=kinds[p.cat]+'　/　'+p.type;
   dialog.classList.toggle('screening',isReel);
   const preview=clips.length?`<video id="player" controls playsinline preload="metadata" poster="assets/${isReel?'rose':id}.webp"></video><p hidden id="fallback">영상을 불러오지 못했습니다. 아래 작품 링크가 있다면 새 창에서 확인해 주세요.</p>`:poster(p,true);
-  const nav= !isReel&&visible().length>1?`<div class="pager"><button data-go="-1">${icon('left')} 이전 작품</button><button data-go="1">다음 작품 ${icon('right')}</button></div>`:'';
+  const items=visible();
+  const nav= items.includes(p)&&items.length>1?`<div class="pager"><button data-go="-1">${icon('left')} 이전 작품</button><button data-go="1">다음 작품 ${icon('right')}</button></div>`:'';
   display.innerHTML=`<div class="stage">${preview}</div><div class="info"><h2 id="piece-title">${p.title}</h2>
     ${options}<p class="intro">${p.intro}</p>${p.body?`<p>${p.body}</p>`:''}
     ${playlist}${p.tags?`<div class="tags">${p.tags.map(t=>`<span>${t}</span>`).join('')}</div>`:''}
@@ -152,6 +168,7 @@ document.addEventListener('click',e=>{
   if(b.id==='close')dialog.close();
   if(d.open)show(d.open);
   if(d.filter){category=d.filter;render();}
+  if('clear' in d){category='all';search.value='';render();search.focus();}
   if(d.mode){
     collection.className=d.mode;
     document.querySelectorAll('[data-mode]').forEach(btn=>btn.setAttribute('aria-pressed',btn===b));

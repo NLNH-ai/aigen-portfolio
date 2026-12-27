@@ -263,3 +263,50 @@ dialog::backdrop{background:#0f182bc2;backdrop-filter:blur(6px)}
   .dbar .share{font-size:12px;margin-right:9px}
 }
 @media(prefers-reduced-motion:reduce){:root{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+.dbar .share[hidden]{display:none}
+#search{width:160px;max-width:100%;padding:10px 16px;color:inherit;font:inherit;font-size:15px;background:#f3f5f8;border:1px solid var(--line);border-radius:22px}
+#search:focus{outline:2px solid var(--blue);outline-offset:1px;background:#fff}
+.empty{grid-column:1/-1;padding-block:42px;text-align:center}
+.empty button{color:var(--blue);font-weight:bold;margin-left:7px}
+@media(max-width:1100px){
+ .toolbar{flex-wrap:wrap;justify-content:space-between;row-gap:16px}
+ #filters{order:3;width:100%;margin:0;overflow:auto}
+ #search{margin-left:auto;font-size:16px}
+}
+@media(max-width:510px){
+ .toolbar{column-gap:7px}
+ #search{width:0;flex:1;min-width:90px;max-width:150px;padding:8px 10px}
+ #search::placeholder{font-size:13px}
+}
+@media(max-width:360px){#search{order:4;flex-basis:100%;max-width:none}}
+.c-galkka{background:#fee6b4}
+.c-galkka img{object-fit:contain}
+.rift-logo{position:relative;color:#fff;font-size:9cqw;letter-spacing:.03em;font-style:italic;text-shadow:0 .7cqw 3cqw #021232}
+.c-zeta{background:radial-gradient(ellipse at bottom,#8e71a4,#2d2243)}
+.tarot{display:flex;align-items:center;justify-content:center;transform:translateY(2cqw)}
+.tarot b{background:linear-gradient(150deg,#4e3b78,#281840);display:grid;place-items:center;color:#fbdbb0;font:16cqw Georgia,serif;border:.5cqw solid;border-radius:2cqw;width:26cqw;aspect-ratio:2/3;outline:.25cqw solid;outline-offset:-2cqw;box-shadow:0 2cqw 5cqw #16071e77}
+.tarot b:first-child{transform:rotate(-13deg) translateX(4cqw)}
+.tarot b:last-child{transform:rotate(13deg) translateX(-4cqw)}
+.tarot b:nth-child(2){z-index:1;transform:translateY(-4cqw);background:#513c73}
+.c-proof{background:#a9e1d0}
+.proof{background:white;display:grid;gap:1.8cqw;padding:5cqw 6cqw;border-radius:2cqw;transform:rotate(-7deg);color:#243751;box-shadow:4cqw 4cqw 0 #ecf8f4,4cqw 5cqw 8cqw #38655949;font-size:5.5cqw}
+.proof i{display:flex;gap:3cqw;align-items:center;color:#078a77;line-height:1}
+.proof i:after{content:'';width:28cqw;height:2cqw;background:#e1e9ed;border-radius:1cqw}
+.c-beat{background:linear-gradient(145deg,#134139,#04312b 72%);color:#d6ffae}
+.pulse{width:42cqw;aspect-ratio:1;border-radius:50%;display:flex;flex-direction:column;justify-content:center;align-items:center;line-height:1.13;font-size:3.6cqw;letter-spacing:.13em;background:radial-gradient(#10372f 60%,transparent 61%),repeating-conic-gradient(#a9eacc 0 1deg,transparent 1deg 6deg);box-shadow:0 0 0 6cqw #b3efce0d,0 0 0 14cqw #b3efce09,0 0 0 24cqw #b3efce07}
+.pulse b{font-size:15cqw;letter-spacing:-.04em}
+.c-pitch{background:#ffb586}
+.pitch-note{position:absolute;top:16%;left:26%;font-size:6.3cqw;letter-spacing:.05em;color:#55314e}
+.keys{position:absolute;top:48%;width:120%;height:60%;background:repeating-linear-gradient(to right,#fffdf6 0 11.3cqw,#583652 11.4cqw 12cqw);transform:rotate(-6deg);box-shadow:0 -.85cqw #552d47}
+.keys:after{content:'';display:block;width:100%;height:57%;background:repeating-linear-gradient(90deg,transparent 0 9cqw,#37223a 9cqw 15cqw,transparent 15cqw 21cqw,#37223a 21cqw 27cqw,transparent 27cqw 36cqw)}
+.typecover{--paper:#14283c;--accent:#8cdadd;position:absolute;inset:0;display:flex;flex-direction:column;align-items:start;justify-content:end;overflow:hidden;text-align:left;gap:2.4cqw;padding:7cqw;background:var(--paper);color:var(--accent)}
+.palette-2{--paper:#e2e5ff;--accent:#443897}
+.palette-3{--paper:#f8e4c7;--accent:#9c3b15}
+.palette-4{--paper:#194438;--accent:#d5f19b}
+.palette-5{--paper:#ffdcdf;--accent:#961340}
+.palette-6{--paper:#1f4599;--accent:#ffe78c}
+.typecover:before{content:'';position:absolute;top:-25cqw;right:-14cqw;width:77cqw;aspect-ratio:1;border-radius:50%;background:repeating-radial-gradient(circle,var(--accent) 0 .5cqw,transparent .65cqw 2.3cqw);mask-image:linear-gradient(25deg,transparent 21%,#000 77%)}
+.typecover:is(.palette-2,.palette-4,.palette-6):before{border-radius:0;transform:rotate(30deg);top:-42cqw}
+.typecover b,.typecover small{position:relative;font-size:7.4cqw;letter-spacing:-.04em;line-height:1.12}
+.typecover small{font-size:3.9cqw;font-weight:500}
+.caption,.item{min-width:0;overflow-wrap:anywhere}
