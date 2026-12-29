@@ -71,7 +71,13 @@ const pieces = [
  tags:['Chrome 확장','글쓰기','인터랙션 디자인'],links:[['사용법과 코드','https://github.com/NLNH-ai/zeta-scene-tarot']]},
  {id:'pitch',cat:'web',title:'버스킹이 멀지않았다',type:'음정 연습 웹앱',intro:'마이크에 대고 한 음을 길게 불러 봅니다. 피아노로 짚은 음과 얼마나 가까운지 화면에서 확인합니다.',
  body:'피아노 건반과 마이크 음정 확인을 한곳에 모았습니다. 한 음이 익숙해지면 메트로놈에 맞춰 보거나 짧은 리듬 게임으로 박자까지 연습할 수 있습니다.',
- tags:['보컬','피아노','리듬 게임'],links:[['연습실 열기','https://nlnh-ai.github.io/pitch-checker/']]}
+ tags:['보컬','피아노','리듬 게임'],links:[['연습실 열기','https://nlnh-ai.github.io/pitch-checker/']]},
+ {id:'episodeCheck',cat:'web',title:'Episode Check',type:'스포일러 없는 TV 회차표',intro:'지난번에 어디까지 봤는지 잊었을 때, 줄거리를 읽지 않고 다음 회차를 찾을 수 있습니다.',
+ body:'영어권 시청자를 위해 54개 작품의 시즌별 회차와 통산 번호를 연결했습니다. 마지막으로 본 회차를 브라우저에 저장하고, 방영 일정이 바뀌면 같은 회차를 다시 찾을 수 있도록 고유 번호를 기준으로 기록합니다.',
+ tags:['Astro','TypeScript','TVmaze'],links:[['회차표 열기','https://nlnh-ai.github.io/episodecheck/']]},
+ {id:'resetKr',cat:'web',title:'Codex Reset KR',type:'특별 리셋 기록 대시보드',intro:'미국 서부 시각으로 올라온 공지가 한국에서는 언제였는지 달력과 시계로 확인합니다.',
+ body:'공개된 특별 리셋 기록과 최신 공지 번역을 구분해 보여 주는 비공식 서비스입니다. 시간대를 바꾸면 날짜와 월별 통계가 함께 바뀝니다. 개인 계정의 사용량은 읽지 않습니다.',
+ tags:['웹 개발','시간대 변환','GitHub Actions'],links:[['리셋 기록 보기','https://nlnh-ai.github.io/codex-reset-kr/']]}
 ];
 const reel = {id:'show',cat:'film',title:'퇴근 후 상영회',type:'숏폼 10편 · 2분 7초',clips:[['show','모아 보기']],intro:'수달의 크리스마스 약속에서 출발해 달을 띄우는 토끼를 거쳐 이동식 재택근무까지. 원하는 장면을 골라 보세요.'};
 const chapters = [[0,'크리스마스에 누구랑요?'],[12.667,'AI 쓰면 칼퇴죠?'],[22.667,'ONBEAT'],[47.667,'이장님이 개발자임'],[57.667,'산타한테 그만 부탁하세요'],[68.958,'오늘은 내가 띄울게'],[80.958,'두 컷, 같은 수달'],[99.042,'금요일 오후 5시 59분'],[109.042,'TIDE'],[117.042,'이동식 재택근무']];
