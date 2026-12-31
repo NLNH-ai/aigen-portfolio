@@ -11,6 +11,7 @@
   const length = Number(slider.max);
   let running = false, sequence = 0, frame = 0, resume = false;
   let sound = b.defaultMuted ? 'brand' : 'sales', active = -1, pending = null, fallback = false;
+  let nextSeek = 0;
 
   function display(t) {
     const current = Math.min(length, Math.max(0,t));
@@ -28,7 +29,13 @@
     }
   }
 
+  function resetSync() {
+    nextSeek = 0;
+    for (const video of pair) if (video.playbackRate !== 1) video.playbackRate = 1;
+  }
+
   function audio(id) {
+    resetSync();
     sound = id;
     const selected = pair.find(video => video.id === id);
     for (const video of pair) if (video !== selected) video.muted = true;
@@ -41,12 +48,14 @@
     running = false;
     cancelAnimationFrame(frame);
     pair.forEach(video => video.pause());
+    resetSync();
     play.querySelector('span').textContent = ended ? '다시 재생' : '두 편 재생';
     play.querySelector('path').setAttribute('d','M3 2L16 9 3 16Z');
     if (ended) display(length);
   }
 
   function seek(t) {
+    resetSync();
     display(t);
     pending = t;
     if (pair.some(video => video.readyState === 0)) return;
@@ -59,10 +68,22 @@
     if (a.ended || b.ended) return stop(true);
     const lead = sound === 'sales' ? b : a;
     const follow = lead === a ? b : a;
-    if (!lead.seeking && !follow.seeking && Math.abs(a.currentTime-b.currentTime) > .095) {
-      // Do not run past a buffering player on a slow connection.
-      if (follow.readyState < 3 && lead.currentTime > follow.currentTime) lead.currentTime = follow.currentTime;
-      else follow.currentTime = lead.currentTime;
+    if (!lead.seeking && !follow.seeking && lead.readyState >= 3 && follow.readyState >= 3) {
+      // A seek can take longer than a small drift. Ease only the silent player into sync.
+      const offset = lead.currentTime - follow.currentTime;
+      const gap = Math.abs(offset);
+      const now = performance.now();
+      if (gap > .45 && now >= nextSeek) {
+        nextSeek = now + 1800;
+        follow.playbackRate = 1;
+        follow.currentTime = lead.currentTime;
+      } else if (gap < .035) {
+        if (follow.playbackRate !== 1) follow.playbackRate = 1;
+      } else if (gap > .075) {
+        // Hold one speed until aligned. Reconfiguring a decoder every frame adds jitter.
+        const rate = offset > 0 ? 1.15 : .85;
+        if (follow.playbackRate !== rate) follow.playbackRate = rate;
+      }
     }
     display(lead.currentTime);
     frame = requestAnimationFrame(tick);
