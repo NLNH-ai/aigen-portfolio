@@ -11,6 +11,20 @@ body.still {
 .still h1 { margin: 0; }
 .still h1 img { display: block; width: 94%; max-width: 432px; height: auto; }
 .still .format { color: var(--muted); }
+.still .compare-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  margin-top: 16px;
+  padding: 9px 17px;
+  border-radius: 24px;
+  background: #ffd093;
+  color: var(--paper);
+  font-size: 15px;
+  font-weight: 700;
+  text-decoration: none;
+}
+.still .compare-link:hover { background: #ffe2ba; }
 .still .story h2 { font-size: clamp(24px, 2.9vw, 36px); text-wrap: balance; }
 .still .slogan { color: var(--accent); }
 .still video { box-shadow: 0 16px 54px -14px #020609bf; }
