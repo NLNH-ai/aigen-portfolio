@@ -4,11 +4,13 @@
   const a = byId('brand'), b = byId('sales'), pair = [a,b];
   const play = byId('toggle'), slider = byId('clock'), notice = byId('notice');
   const markers = [...document.querySelectorAll('[data-time]')];
+  // A chapter may begin before the representative frame its button jumps to.
+  const starts = markers.map(button => Number(button.dataset.start ?? button.dataset.time));
   const sounds = [...document.querySelectorAll('[data-sound]')];
   const notes = document.querySelectorAll('.captions p');
   const length = Number(slider.max);
   let running = false, sequence = 0, frame = 0, resume = false;
-  let sound = 'brand', active = -1, pending = null, fallback = false;
+  let sound = b.defaultMuted ? 'brand' : 'sales', active = -1, pending = null, fallback = false;
 
   function display(t) {
     const current = Math.min(length, Math.max(0,t));
@@ -16,7 +18,7 @@
     slider.style.setProperty('--pos', current / length * 100 + '%');
     slider.setAttribute('aria-valuetext', current.toFixed(1) + '초');
     byId('elapsed').textContent = current.toFixed(1);
-    const point = current >= 11.9 ? 2 : current >= 4.4 ? 1 : 0;
+    const point = starts.reduce((last,start,i) => current >= start ? i : last, 0);
     if (point !== active) {
       active = point;
       markers.forEach((button,i) => {

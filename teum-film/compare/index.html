@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#e6f6ff">
+  <title>TEUM 틈 라임소다 | 브랜드형과 판매형 V2 비교 | elevenlabs.io</title>
+  <meta name="description" content="같은 여섯 장면으로 만든 틈 라임소다의 15초 광고 두 편. 캔을 따는 순간부터 마지막 문구까지 한 화면에서 비교해 보세요.">
+  <meta property="og:title" content="TEUM | 15초 라임소다 광고 두 편 비교 | elevenlabs.io">
+  <meta property="og:image" content="https://nlnh-ai.github.io/aigen-portfolio/teum-film/compare/sales.jpg">
+  <link rel="stylesheet" href="../../dewline-film/compare/compare.css">
+  <link rel="stylesheet" href="compare.css">
+  <script defer src="../../dewline-film/compare/player.js?v=2"></script>
+</head>
+<body class="teum">
+  <main>
+    <header>
+      <div class="identity">
+        <h1 lang="en">TEUM<span class="lime" aria-hidden="true"></span></h1>
+        <p>틈 라임소다</p>
+      </div>
+      <a class="original" href="../">한국어·영어 원본 <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="screen">
+      <figure class="brand">
+        <figcaption>
+          <h2>브랜드형</h2>
+          <a href="../TEUM_Lime_Soda_15s_KO_v3.mp4" data-open="brand" aria-label="브랜드형만 보기" target="_blank" rel="noopener">단독 보기 ↗</a>
+        </figcaption>
+        <video id="brand" controls muted playsinline preload="metadata" width="1080" height="1920" aria-label="브랜드형 한국어 원본" poster="brand.jpg" src="../TEUM_Lime_Soda_15s_KO_v3.mp4"></video>
+      </figure>
+      <figure class="sales">
+        <figcaption>
+          <h2>판매형 V2</h2>
+          <a href="sale.mp4" data-open="sales" aria-label="판매형 V2만 보기" target="_blank" rel="noopener">단독 보기 ↗</a>
+        </figcaption>
+        <video id="sales" controls playsinline preload="metadata" width="1080" height="1920" aria-label="판매형 V2 음악과 효과음" poster="sales.jpg" src="sale.mp4"></video>
+      </figure>
+      <aside class="cuts" aria-label="장면별 편집 비교" hidden>
+        <h2>같은 15초,<br> 다른 첫 장면</h2>
+        <div class="markers" role="group" aria-label="비교할 장면으로 이동">
+          <button data-time="0" aria-pressed="true"><span>0.0초</span>첫 장면</button>
+          <button data-time="3.3" data-start="2.79" aria-pressed="false"><span>3.3초</span>개봉 직후</button>
+          <button data-time="5.9" data-start="5.42" aria-pressed="false"><span>5.9초</span>파도 전환</button>
+          <button data-time="13.8" data-start="10.75" aria-pressed="false"><span>13.8초</span>마지막 문구</button>
+        </div>
+        <div class="captions">
+          <p>브랜드형은 더위에 지친 표정으로 시작합니다. 판매형은 차가운 캔을 먼저 보여주며 “바다까지 몇 시간?”이라고 묻습니다.</p>
+          <p hidden>브랜드형은 캔 안의 기포를 따라갑니다. 판매형은 기포 위로 캔을 띄워 “딱 한 캔.”으로 답합니다.</p>
+          <p hidden>두 편 모두 라임이 파라솔로, 기포가 파도로 이어집니다. 판매형은 파도 소리에 맞춰 “탄산이 쏴아!”를 더했습니다.</p>
+          <p hidden>브랜드형은 “바다까지 한 캔.”으로 끝납니다. 판매형은 슬로건에 이어 제품명과 “지금 만나보기”를 보여줍니다.</p>
+        </div>
+      </aside>
+    </div>
+    <div class="transport" hidden>
+      <button id="toggle"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path fill="currentColor" d="M3 2L16 9 3 16Z"/></svg><span>두 편 재생</span></button>
+      <div class="timeline">
+        <input id="clock" type="range" min="0" max="15" step="0.01" value="0" aria-label="두 영상의 재생 위치" aria-valuetext="0초">
+        <span class="readout"><span id="elapsed">0.0</span> / 15초</span>
+      </div>
+      <div class="audio" role="group" aria-label="재생할 소리">
+        <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
+        <button data-sound="brand" aria-pressed="false">브랜드형</button>
+        <button data-sound="sales" aria-pressed="true">판매형</button>
+        <button data-sound="none" aria-pressed="false">음소거</button>
+      </div>
+    </div>
+    <p id="notice" role="status" hidden></p>
+    <footer>
+      <p>이경준 <span>·</span> 가상 브랜드를 위한 개인 기획 광고</p>
+      <p>브랜드형은 ElevenLabs 한국어 내레이션, 판매형은 음악과 효과음으로 들을 수 있습니다.</p>
+    </footer>
+  </main>
+</body>
+</html>
