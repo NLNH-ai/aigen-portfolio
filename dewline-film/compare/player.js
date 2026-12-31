@@ -11,7 +11,7 @@
   const length = Number(slider.max);
   let running = false, sequence = 0, frame = 0, resume = false;
   let sound = b.defaultMuted ? 'brand' : 'sales', active = -1, pending = null, fallback = false;
-  let nextSeek = 0;
+  let held = null;
 
   function display(t) {
     const current = Math.min(length, Math.max(0,t));
@@ -30,7 +30,6 @@
   }
 
   function resetSync() {
-    nextSeek = 0;
     for (const video of pair) if (video.playbackRate !== 1) video.playbackRate = 1;
   }
 
@@ -46,6 +45,7 @@
   function stop(ended = false) {
     ++sequence;
     running = false;
+    held = null;
     cancelAnimationFrame(frame);
     pair.forEach(video => video.pause());
     resetSync();
@@ -68,16 +68,25 @@
     if (a.ended || b.ended) return stop(true);
     const lead = sound === 'sales' ? b : a;
     const follow = lead === a ? b : a;
-    if (!lead.seeking && !follow.seeking && lead.readyState >= 3 && follow.readyState >= 3) {
-      // A seek can take longer than a small drift. Ease only the silent player into sync.
-      const offset = lead.currentTime - follow.currentTime;
-      const gap = Math.abs(offset);
-      const now = performance.now();
-      if (gap > .45 && now >= nextSeek) {
-        nextSeek = now + 1800;
-        follow.playbackRate = 1;
-        follow.currentTime = lead.currentTime;
-      } else if (gap < .035) {
+    const offset = lead.currentTime - follow.currentTime;
+    const gap = Math.abs(offset);
+    const behind = offset > 0 ? follow : lead;
+    const ahead = behind === a ? b : a;
+    // Never skip footage to catch up. Hold the faster stream during buffering.
+    if (held) {
+      const other = held === a ? b : a;
+      if (!other.seeking && other.readyState >= 3 && held.currentTime - other.currentTime <= .025) {
+        const video = held;
+        held = null;
+        playClip(video);
+      }
+    } else if (!ahead.seeking && ahead.readyState >= 3 &&
+               (gap > .20 || (gap > .06 && behind.readyState < 3))) {
+      held = ahead;
+      held.pause();
+      resetSync();
+    } else if (!lead.seeking && !follow.seeking && lead.readyState >= 3 && follow.readyState >= 3) {
+      if (gap < .035) {
         if (follow.playbackRate !== 1) follow.playbackRate = 1;
       } else if (gap > .075) {
         // Hold one speed until aligned. Reconfiguring a decoder every frame adds jitter.
@@ -101,19 +110,24 @@
     pair.forEach(v => { v.controls = true; v.muted = false; });
   }
 
-  async function start() {
+  async function playClip(video) {
+    const run = sequence;
+    try {
+      await video.play();
+    } catch {
+      if (running && sequence === run && held !== video) individual();
+    }
+  }
+
+  function start() {
     if (fallback) return;
     if (Number(slider.value) >= length || pair.some(v => v.ended)) seek(0);
-    const run = ++sequence;
+    ++sequence;
     running = true;
     play.querySelector('span').textContent = '일시 정지';
     play.querySelector('path').setAttribute('d','M4 2H8V16H4ZM11 2H15V16H11Z');
-    try {
-      await Promise.all(pair.map(video => video.play()));
-      if (running && sequence === run) tick();
-    } catch {
-      if (sequence === run) individual();
-    }
+    pair.forEach(playClip);
+    tick();
   }
 
   function toggle() { if (running) stop(); else start(); }
@@ -143,7 +157,7 @@
     v.addEventListener('ended',() => { if (running) stop(true); });
     v.addEventListener('play',() => { if (fallback) (v === a ? b : a).pause(); });
     v.addEventListener('pause',() => {
-      if (running && !v.ended && !v.seeking) stop();
+      if (running && v.paused && v !== held && !v.ended && !v.seeking) stop();
     });
   }
   document.addEventListener('visibilitychange',() => { if (document.hidden && running) stop(); });
