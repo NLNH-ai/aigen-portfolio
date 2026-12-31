@@ -30,6 +30,7 @@
 
   function updateControls() {
     const remaining = clips.filter(clip => !atEnd(clip))
+    if (!remaining.length) select(markers.length - 1)
     const single = remaining.length === 1 ? remaining[0].video.id : null
     const audible = preferred === 'none' ? 'none' : single || preferred
     for (const {video} of clips) video.muted = video.id !== audible
