@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#08141c">
+  <title>오늘달 | 20초 브랜드형과 15초 판매형 V2 비교</title>
+  <meta name="description" content="오늘달 앱을 소개하는 20초 브랜드 광고와 다운로드를 유도하는 15초 광고를 장면별로 비교해 보세요.">
+  <meta property="og:title" content="오늘달 | 20초에서 15초로">
+  <meta property="og:image" content="https://nlnh-ai.github.io/aigen-portfolio/moon-film/compare/sales.jpg">
+  <link rel="stylesheet" href="../../dewline-film/compare/compare.css">
+  <link rel="stylesheet" href="../../still-film/compare/compare.css">
+  <style>
+    :root { --paper:#080f1c; --leaf:#f8d89f; }
+    h1 { font-family: Georgia, "Batang", serif; letter-spacing:-.045em; }
+    .identity p { letter-spacing:.03em; }
+    .transport { background:#192437; }
+  </style>
+  <script defer src="../../still-film/compare/player.js?v=2"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="identity">
+        <h1>오늘달</h1>
+        <p>주머니 속의 달</p>
+      </div>
+      <a class="original" href="../">원본과 제작 과정 <span aria-hidden="true">↗</span></a>
+    </header>
+    <div class="screen">
+      <figure class="brand">
+        <figcaption>
+          <h2>브랜드형 <span>20초</span></h2>
+          <a data-open href="../video.mp4" target="_blank" rel="noopener" aria-label="브랜드형 20초 단독 보기">단독 보기 ↗</a>
+        </figcaption>
+        <video id="brand" controls playsinline preload="metadata" width="1080" height="1920" poster="../cover.jpg" src="../video.mp4" aria-label="오늘달 브랜드형 한국어 20초"></video>
+        <div class="timeline" hidden>
+          <input type="range" min="0" max="20" step="0.01" value="0" aria-label="브랜드형 재생 위치">
+          <span class="readout">0.0초</span>
+        </div>
+      </figure>
+      <figure class="sales">
+        <figcaption>
+          <h2>판매형 V2 <span>15초</span></h2>
+          <a data-open href="sale.mp4" target="_blank" rel="noopener" aria-label="판매형 V2 음악·효과음판 15초 단독 보기">단독 보기 ↗</a>
+        </figcaption>
+        <video id="sales" controls playsinline preload="metadata" width="1080" height="1920" poster="sales.jpg" src="sale.mp4" aria-label="오늘달 판매형 V2 음악·효과음판 15초"></video>
+        <div class="timeline" hidden>
+          <input type="range" min="0" max="15" step="0.01" value="0" aria-label="판매형 재생 위치">
+          <span class="readout">0.0초</span>
+        </div>
+      </figure>
+      <aside class="cuts" aria-label="같은 장면으로 이동" hidden>
+        <h2>20초에서 15초로</h2>
+        <p class="guide">장면을 고르면 두 영상이 그 순간에 맞춰집니다.</p>
+        <div class="columns" aria-hidden="true"><span>장면</span><span>브랜드형</span><span>판매형</span></div>
+        <div class="markers" role="group" aria-label="두 영상의 장면 맞추기">
+          <button data-brand="0" data-sales="0" aria-pressed="true"><b>첫 장면</b><span>0.0초</span><span>0.0초</span></button>
+          <button data-brand="300" data-sales="84" aria-pressed="false"><b>앱 등장</b><span>12.5초</span><span>3.5초</span></button>
+          <button data-brand="360" data-sales="240" aria-pressed="false"><b>달력 확대</b><span>15.0초</span><span>10.0초</span></button>
+          <button data-brand="204" data-sales="300" aria-pressed="false"><b>손 위의 달</b><span>8.5초</span><span>12.5초</span></button>
+          <button data-brand="456" data-sales="336" aria-pressed="false"><b>마지막 문구</b><span>19.0초</span><span>14.0초</span></button>
+        </div>
+        <div class="captions" aria-live="polite">
+          <p>브랜드형은 호수 위의 달을 먼저 보여줍니다. 판매형은 같은 풍경에 “다음 보름달은 언제?”라는 질문을 띄웁니다.</p>
+          <p hidden>판매형은 손바닥 위의 달을 엔딩으로 옮겨 실제 앱 화면을 약 9초 먼저 보여줍니다.</p>
+          <p hidden>브랜드형은 앱 전체를 보여줍니다. 판매형은 다음 보름달까지 남은 날과 일주일간의 달 모양을 확대합니다. 날짜는 예시입니다.</p>
+          <p hidden>브랜드형에서 풍경과 앱을 잇던 장면을 판매형에서는 앱 아이콘과 다운로드 안내의 배경으로 썼습니다.</p>
+          <p hidden>브랜드형은 작품명 “주머니 속의 달”로, 판매형은 “App Store에서 받기”로 끝납니다.</p>
+        </div>
+      </aside>
+    </div>
+    <div class="transport" hidden>
+      <button id="toggle"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path fill="currentColor" d="M3 2L16 9 3 16Z"/></svg><span>두 편 재생</span></button>
+      <p id="hint">판매형이 끝나면 브랜드형이 계속 재생됩니다.</p>
+      <div class="audio" role="group" aria-label="재생할 소리">
+        <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
+        <button data-sound="brand" aria-pressed="false">브랜드형</button>
+        <button data-sound="sales" aria-pressed="true">판매형</button>
+        <button data-sound="none" aria-pressed="false">음소거</button>
+      </div>
+    </div>
+    <p id="notice" role="status" hidden></p>
+    <footer>
+      <p>이경준 <span>·</span> 직접 출시한 달 관측 앱의 개인 기획 광고</p>
+      <p>두 편 모두 음악과 효과음만 사용했습니다.</p>
+    </footer>
+  </main>
+</body>
+</html>
