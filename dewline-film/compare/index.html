@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f8f0">
+  <title>DEWLINE | 15초 브랜드형과 판매형 비교 · 이경준</title>
+  <meta name="description" content="같은 AI 영상 소스로 만든 샴푸 광고 두 편입니다. 가로 브랜드형과 세로 판매형을 함께 재생하며 도입, 제품 등장, 마지막 문구를 비교해 보세요.">
+  <meta property="og:image" content="https://nlnh-ai.github.io/aigen-portfolio/dewline-film/compare/brand.jpg">
+  <link rel="stylesheet" href="compare.css">
+  <script defer src="player.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <div class="identity">
+        <h1 lang="en">DEWLINE</h1>
+        <p>같은 15초, 다른 첫 장면</p>
+      </div>
+      <a class="original" href="https://nlnh-ai.github.io/aigen-portfolio/dewline-film/">한국어·영어 원본 <span aria-hidden="true">↗</span></a>
+    </header>
+
+    <div class="screen">
+      <figure class="brand">
+        <figcaption>
+          <h2>브랜드형 <span>16:9</span></h2>
+          <a href="../DEWLINE_15s_16x9_elevenlabs_v05.mp4" data-open="brand" aria-label="브랜드형만 보기" target="_blank" rel="noopener">단독 보기 ↗</a>
+        </figcaption>
+        <video id="brand" controls playsinline preload="metadata" width="1920" height="1080" aria-label="가로 브랜드형 원본" poster="brand.jpg" src="../DEWLINE_15s_16x9_elevenlabs_v05.mp4"></video>
+      </figure>
+      <figure class="sales">
+        <figcaption>
+          <h2>판매형 V2 <span>9:16</span></h2>
+          <a href="sale.mp4" data-open="sales" aria-label="판매형 V2만 보기" target="_blank" rel="noopener">단독 보기 ↗</a>
+        </figcaption>
+        <video id="sales" controls playsinline muted preload="metadata" width="1080" height="1920" aria-label="세로 판매형 V2" poster="sales.jpg" src="sale.mp4"></video>
+      </figure>
+      <div class="cuts" hidden>
+        <div class="markers" role="group" aria-label="같은 시점의 장면 비교">
+          <button data-time="0" aria-pressed="true">첫 장면</button>
+          <button data-time="4.4" aria-pressed="false">제품 등장</button>
+          <button data-time="13.6" aria-pressed="false">마지막 문구</button>
+        </div>
+        <div class="captions">
+          <p>가로판은 포토부스의 카운트다운으로 시작합니다. 세로판은 사진을 먼저 꺼내 “둘이 찍었는데 왜 넷이지?”라고 묻습니다.</p>
+          <p hidden>세로판은 4.4초에 샴푸를 보여줍니다. 가로판은 두 사람이 서로의 머리 위를 바라본 뒤 6초에 샴푸가 등장합니다.</p>
+          <p hidden>가로판은 “사진엔 미소만 남도록.”으로 끝납니다. 세로판은 제품 한 병에 시선을 모으고 “지금 만나보기”로 다음 행동을 제안합니다.</p>
+        </div>
+      </div>
+    </div>
+    <div class="transport" hidden>
+      <button id="toggle"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 18 18"><path fill="currentColor" d="M3 2L16 9 3 16Z"/></svg><span>두 편 재생</span></button>
+      <div class="timeline">
+        <input id="clock" type="range" min="0" max="15" step="0.01" value="0" aria-label="두 영상의 재생 위치" aria-valuetext="0초">
+        <span class="readout"><span id="elapsed">0.0</span> / 15초</span>
+      </div>
+      <div class="audio" role="group" aria-label="재생할 소리">
+        <svg width="18" height="18" aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75"><path d="M3 9h4l5-4v14l-5-4H3zM16 8q4 4 0 8M19 5q7 7 0 14"/></svg>
+        <button data-sound="brand" aria-pressed="true">브랜드형</button>
+        <button data-sound="sales" aria-pressed="false">판매형</button>
+        <button data-sound="none" aria-pressed="false">음소거</button>
+      </div>
+    </div>
+    <p id="notice" role="status" hidden></p>
+    <footer>
+      <p>이경준 <span>·</span> 가상 브랜드를 위한 개인 기획 광고</p>
+      <p>브랜드형에는 ElevenLabs 한국어 내레이션을, 판매형에는 음악과 효과음을 넣었습니다.</p>
+    </footer>
+  </main>
+</body>
+</html>
